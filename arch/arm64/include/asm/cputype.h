@@ -147,4 +147,11 @@ static inline u32 __attribute_const__ read_cpuid_cachetype(void)
 }
 #endif /* __ASSEMBLY__ */
 
+
+struct midr_range {
+    u32 model;
+    u32 rv_min;
+    u32 rv_max;
+};
+
 #endif

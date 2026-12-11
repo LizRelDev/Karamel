@@ -51,10 +51,7 @@
 #define MIDR_IMPLEMENTOR(midr)	\
 	(((midr) & MIDR_IMPLEMENTOR_MASK) >> MIDR_IMPLEMENTOR_SHIFT)
 
-#define MIDR_CPU_MODEL(imp, partnum) \
-	(((imp)			<< MIDR_IMPLEMENTOR_SHIFT) | \
-	(0xf			<< MIDR_ARCHITECTURE_SHIFT) | \
-	((partnum)		<< MIDR_PARTNUM_SHIFT))
+#define MIDR_CPU_MODEL(imp, partnum) ((((imp) << MIDR_IMPLEMENTOR_SHIFT) | (0xf << MIDR_ARCHITECTURE_SHIFT) | ((partnum) << MIDR_PARTNUM_SHIFT)))
 
 #define MIDR_CPU_VAR_REV(var, rev) \
 	(((var)	<< MIDR_VARIANT_SHIFT) | (rev))
@@ -80,6 +77,7 @@
 #define ARM_CPU_PART_CORTEX_A57		0xD07
 #define ARM_CPU_PART_CORTEX_A72		0xD08
 #define ARM_CPU_PART_CORTEX_A53		0xD03
+#define ARM_CPU_PART_CORTEX_A35		0xD04
 #define ARM_CPU_PART_CORTEX_A73		0xD09
 #define ARM_CPU_PART_CORTEX_A75		0xD0A
 #define ARM_CPU_PART_KRYO3S		0x803
@@ -97,6 +95,7 @@
 #define BRCM_CPU_PART_VULCAN		0x516
 
 #define MIDR_CORTEX_A53 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_A53)
+#define MIDR_CORTEX_A35 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_A35)
 #define MIDR_CORTEX_A57 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_A57)
 #define MIDR_CORTEX_A72 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_A72)
 #define MIDR_CORTEX_A73 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_A73)
@@ -110,6 +109,16 @@
 #define MIDR_CAVIUM_THUNDERX2 MIDR_CPU_MODEL(ARM_CPU_IMP_CAVIUM, CAVIUM_CPU_PART_THUNDERX2)
 #define MIDR_BRCM_VULCAN MIDR_CPU_MODEL(ARM_CPU_IMP_BRCM, BRCM_CPU_PART_VULCAN)
 
+#define MIDR_CORTEX_A76	0x410FD0B0
+#define MIDR_CORTEX_A77	0x410FD0D0
+#define MIDR_CORTEX_A78	0x410FD410
+#define MIDR_CORTEX_A78C	0x410FD420
+#define MIDR_CORTEX_X1	0x410FD440
+#define MIDR_CORTEX_A710	0x410FD460
+#define MIDR_CORTEX_X2	0x410FD480
+#define MIDR_NEOVERSE_N1	0x410FD0C0
+#define MIDR_NEOVERSE_V1	0x410FD400
+#define MIDR_NEOVERSE_N2	0x410FD490
 #ifndef __ASSEMBLY__
 
 #include <asm/sysreg.h>
@@ -154,6 +163,25 @@ struct midr_range {
     u32 rv_min;
     u32 rv_max;
 };
+
+#define MIDR_ALL_VERSIONS(model) { model, 0, 0xff }
+#define MIDR_RANGE(model, v_min, r_min, v_max, r_max) { (model), (((v_min) << 4) | (r_min)), (((v_max) << 4) | (r_max)) }
+
+static inline bool is_midr_in_range(u32 midr, const struct midr_range *range)
+{
+    u32 model = midr & MIDR_CPU_MODEL_MASK;
+    u32 rv = (((midr >> 20) & 0xf) << 4) | (midr & 0xf);
+    return model == range->model && rv >= range->rv_min && rv <= range->rv_max;
+}
+static inline bool is_midr_in_range_list(u32 midr, const struct midr_range *ranges)
+{
+    while (ranges->model) {
+        if (is_midr_in_range(midr, ranges))
+            return true;
+        ranges++;
+    }
+    return false;
+}
 #endif
 
 #endif

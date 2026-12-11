@@ -23,10 +23,11 @@ jobs:
           sudo apt update -qq
           sudo apt install -y bc bison flex libssl-dev libelf-dev libncurses-dev lz4 zstd zip unzip curl wget python3 ccache git lib32stdc++6
 
-      - name: Clone GengKapak Clang
+      - name: Clone Proton Clang
         run: |
-          git clone --depth=1 https://github.com/GengKapak/GengKapak-clang.git clang
+          git clone --depth=1 https://github.com/kdrag0n/proton-clang.git clang
           echo "CLANG_PATH=$GITHUB_WORKSPACE/clang/bin" >> $GITHUB_ENV
+          ls -lh $GITHUB_WORKSPACE/clang/bin/clang
           $GITHUB_WORKSPACE/clang/bin/clang --version | head -n 1
 
       - name: Build Kernel - onclite
@@ -37,14 +38,21 @@ jobs:
           export CC=clang
           export CROSS_COMPILE=aarch64-linux-gnu-
           export CROSS_COMPILE_ARM32=arm-linux-gnueabi-
+          export LD=ld.lld
+          export AR=llvm-ar
+          export NM=llvm-nm
+          export OBJCOPY=llvm-objcopy
+          export OBJDUMP=llvm-objdump
+          export STRIP=llvm-strip
           export LLVM=1
           export LLVM_IAS=1
-          export USE_CCACHE=1
+          export HOSTCC=gcc
+          export HOSTCXX=g++
           export KBUILD_BUILD_USER="LizRelDev"
           export KBUILD_BUILD_HOST="JFla_Macchiato+"
           mkdir -p out
           make O=out ARCH=arm64 onc_defconfig
-          make -j$(nproc --all) O=out ARCH=arm64 CC=clang CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- LLVM=1 LLVM_IAS=1
+          make -j$(nproc --all) O=out ARCH=arm64 CC=clang CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- LD=ld.lld AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip LLVM=1 LLVM_IAS=1 HOSTCC=gcc HOSTCXX=g++
           ls -lh out/arch/arm64/boot/
           ls -lh out/arch/arm64/boot/dtbo.img || echo "no dtbo"
 
@@ -90,7 +98,7 @@ jobs:
             Device: Redmi 7 (onclite)
             Defconfig: onc_defconfig
             For: Custom ROM / AOSP
-            Clang: GengKapak-clang
+            Clang: Proton-clang
             Includes: Image.gz-dtb + dtbo.img
             Flash via TWRP / OrangeFox
           files: "*.zip"

@@ -27,7 +27,7 @@ export HOSTAR="/usr/bin/ar"
 # --- BUILD IDENTITY - menghormati dev sebelumnya ---
 export KBUILD_BUILD_USER="LizRelDev&Kaguyaasama"
 export KBUILD_BUILD_HOST="By_GengKapak"
-export KBUILD_BUILD_TIMESTAMP="Sun Dec 13 2026"
+export KBUILD_BUILD_TIMESTAMP=$(date -u "+%a %b %d %H:%M:%S UTC %Y")
 
 # --- CLEAN OUT ---
 rm -rf out

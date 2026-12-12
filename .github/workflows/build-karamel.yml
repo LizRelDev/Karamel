@@ -38,7 +38,7 @@ jobs:
           export CC=clang
           export CROSS_COMPILE=aarch64-linux-gnu-
           export CROSS_COMPILE_ARM32=arm-linux-gnueabi-
-          export LD=ld.lld
+          export LD=aarch64-linux-gnu-ld
           export AR=llvm-ar
           export NM=llvm-nm
           export OBJCOPY=llvm-objcopy
@@ -52,7 +52,7 @@ jobs:
           export KBUILD_BUILD_HOST="JFla_Macchiato+"
           mkdir -p out
           make O=out ARCH=arm64 onc_defconfig
-          make -j$(nproc --all) O=out ARCH=arm64 CC=clang CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- LD=ld.lld AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip LLVM=1 LLVM_IAS=1 HOSTCC=gcc HOSTCXX=g++
+          make -j$(nproc --all) O=out ARCH=arm64 CC=clang CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- LD=aarch64-linux-gnu-ld AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip LLVM=1 LLVM_IAS=1 HOSTCC=gcc HOSTCXX=g++
           ls -lh out/arch/arm64/boot/
           ls -lh out/arch/arm64/boot/dtbo.img || echo "no dtbo"
 

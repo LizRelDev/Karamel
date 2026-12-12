@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# --- BUILD IDENTITY - Versi B JFla-MacchiatoPLUS+ ---
+export KBUILD_BUILD_USER="LizRelDev&Kaguyaasama"
+export KBUILD_BUILD_HOST="By_GengKapak"
+export KBUILD_BUILD_TIMESTAMP=$(date -u "+%a %b %d %H:%M:%S UTC %Y")
+
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2018 Raphiel Rollerscaperers (raphielscape)
 # Copyright (C) 2018 Rama Bondan Prakoso (rama982)
@@ -69,7 +74,7 @@ END=$(date -u +%s)
 DURATION=$(( END - START ))
 
 cd $KERNEL_DIR/AnyKernel3
-mv "$(echo JFla-Karamel*.zip)" "$KERNEL_DIR"
+mv "$(echo JFla-MacchiatoPLUS+*.zip)" "$KERNEL_DIR"
 cd $KERNEL_DIR
 
 # Get Telegram Script
@@ -77,16 +82,16 @@ wget https://raw.githubusercontent.com/Risti699/Magic-Script/main/telegram
 chmod +x telegram
 
 # Add New Variable
-KBUILD_BUILD_TIMESTAMP=$(date)
-export KBUILD_BUILD_TIMESTAMP
+# DISABLED - pakai identity di atas: KBUILD_BUILD_TIMESTAMP=$(date)
+# DISABLED - pakai identity di atas: export KBUILD_BUILD_TIMESTAMP
 CPU=$(lscpu | sed -nr '/Model name/ s/.*:\s*(.*) @ .*/\1/p')
 HEAD_COMMIT="$(git rev-parse HEAD)"
-GITHUB_URL="https://github.com/Risti699/Karamel/tree/JFla-Karamel/commits/"
+GITHUB_URL="https://github.com/LizRelDev/JFla-MacchiatoPLUS/tree/JFla-MacchiatoPLUS+/commits/"
 COMMIT=$(git log --pretty=format:'%h: %s' -1)
 
 # Get Script Source
-./telegram -f "$(echo -e JFla-Karamel*.zip)" "$(echo ___  [*BUILDING*] ___  ️$'\n' HEAD MESSAGE:$'\n' $COMMIT $'\n' COMMIT URL: $'\n' ${GITHUB_URL}${HEAD_COMMIT} $'\n' DATE: $'\n' $KBUILD_BUILD_TIMESTAMP $'\n' BUILD USING: $'\n' $CPU $'\n' CC AUTHOR: $'\n' @kaguyaasama $'\n' DURATION: $'\n' $DURATION Seconds $'\n' ___  [*COMPLETE*] ___  )"
-rm "$(echo JFla-Karamel*.zip)"
+./telegram -f "$(echo -e JFla-MacchiatoPLUS+*.zip)" "$(echo ___  [*BUILDING*] ___  ️$'\n' HEAD MESSAGE:$'\n' $COMMIT $'\n' COMMIT URL: $'\n' ${GITHUB_URL}${HEAD_COMMIT} $'\n' DATE: $'\n' $KBUILD_BUILD_TIMESTAMP $'\n' BUILD USING: $'\n' $CPU $'\n' CC AUTHOR: $'\n' @kaguyaasama $'\n' DURATION: $'\n' $DURATION Seconds $'\n' ___  [*COMPLETE*] ___  )"
+rm "$(echo JFla-MacchiatoPLUS+*.zip)"
 rm telegram
 echo -e "\n(!) Done Push to Telegram"
 # Build end
